@@ -42,8 +42,21 @@ npm run serve    # previews _site/ at http://localhost:8001
 ```
 
 `_site/` is rebuilt from scratch every time and is never committed. Only the
-pages and the files listed in `STATIC` in `build/build.js` (`assets/`,
-`style.css`, `script.js`, …) are published;
+pages, `style.css` (merged from `styles/` by `build/styles.js`) and the files
+listed in `STATIC` in `build/build.js` (`assets/`, `script.js`, …) are
+published.
+
+```
+build/
+  build.js        the order of things: read, check, write _site/
+  content/        content/ -> a tree of sections (tree.js), one file's
+                  header and body (fragments.js), every header key (keys.js)
+  templates/      the HTML: layout, home, pages, sections, shared lists
+  styles.js       joins styles/*.css into one stylesheet
+  prose.js        callouts, tables, heading ids and contents lists
+  data/           the text of the built-in pages, in both languages
+styles/           base, layout, home, pages, prose, courses
+```
 
 Every push to `main` runs a GitHub Actions workflow that builds `_site/` and
 deploys it to GitHub Pages.

@@ -1,13 +1,14 @@
 // Finishing touches every page body gets once it is HTML, whether it was
-// written as HTML or as Markdown (build/build.js calls finishBody on each one):
+// written as HTML or as Markdown (build/content/fragments.js calls finishBody
+// on each one):
 //   - a `> [!NOTE] Label` or `> [!WARNING] Label` blockquote becomes a callout;
 //   - a table gets a <div class="table-wrap">, so it scrolls on a phone;
 //   - an h2 or h3 without an id gets one, so it can be linked to;
 //   - with `toc:` in the header, a contents list of the h2s goes in just before
-//     the first one, and style.css numbers the h2s to match it.
+//     the first one, and styles/prose.css numbers the h2s to match it.
 // This works on the HTML as text, which is enough for what content/ is written
 // with; a table inside a table, or a callout inside a callout, is left as is.
-// resolveLinks, for pages in a section, is separate: it needs the page's URL.
+// resolveLinks is separate: it needs the page's URL (build/build.js).
 
 const path = require('path');
 
@@ -99,10 +100,10 @@ function finishBody(html, meta) {
   return contents(withIds, label, headings);
 }
 
-// In a section, links and images are written relative to the file, as in an
-// editor or on GitHub: `week-3.pdf`, `img/diagram.png`. A page is published one
-// folder deeper than its file (quiz.md -> /courses/cs4530/quiz/), so each such
-// link becomes an absolute path under the section's URL, `base`. Links with a
+// Links and images are written relative to the file, as in an editor or on
+// GitHub: `week-3.pdf`, `img/diagram.png`. A page is published one folder
+// deeper than its file (quiz.md -> /courses/cs4530/quiz/), so each such link
+// becomes an absolute path under its folder's URL, `base`. Links with a
 // scheme (https:, mailto:), absolute paths and #anchors are left alone.
 function resolveLinks(html, base) {
   return html.replace(

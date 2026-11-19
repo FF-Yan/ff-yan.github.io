@@ -1,6 +1,7 @@
 <!-- title: Fundamentals of Software Engineering
-     code: CS 4530
-     term: Fall 2026
+     label: CS 4530
+     sub: Fall 2026
+     copy: true
      summary: Exam review and practice problems.
      groups: Review, Practice, Exam Practice -->
 

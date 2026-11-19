@@ -1,0 +1,394 @@
+/* The chrome every page shares: navbar, menu overlay, the sub-page hero,
+   the footer, and the "← Back to …" row. */
+
+/* ===========================
+   Navbar — a card of stock pinned to the top
+   =========================== */
+.navbar {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(var(--max-w), calc(100% - 2rem));
+  height: 56px;
+  z-index: 500;
+  border-radius: var(--r);
+  background: var(--paper-2);
+  border: 1px solid var(--ink);
+  box-shadow: var(--raise);
+  display: flex;
+  align-items: center;
+}
+
+.nav-inner {
+  width: 100%;
+  padding: 0 0.6rem 0 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-logo {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.nav-logo:hover { color: var(--ink); }
+.nav-logo span { color: var(--blue); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang-toggle {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-sm);
+  box-shadow: var(--raise);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 0.74rem;
+  font-weight: 600;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: transform var(--t), box-shadow var(--t), background var(--t), color var(--t);
+}
+.lang-toggle:hover {
+  color: var(--paper-2);
+  background: var(--blue);
+  transform: translateY(2px);
+  box-shadow: var(--press);
+}
+
+.hamburger {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-sm);
+  box-shadow: var(--raise);
+  cursor: pointer;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform var(--t), box-shadow var(--t), background var(--t);
+}
+.hamburger:hover { transform: translateY(2px); box-shadow: var(--press); }
+.hamburger.open { transform: translateY(2px); box-shadow: var(--press); }
+.hamburger span {
+  display: block;
+  width: 17px;
+  height: 2px;
+  background: var(--ink);
+  transition: all 0.25s ease;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; transform: translateX(-8px); }
+.hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ===========================
+   Menu overlay
+   =========================== */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  pointer-events: none;
+}
+.menu-overlay.open { pointer-events: auto; }
+
+.menu-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(21, 20, 15, 0.38);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.menu-overlay.open .menu-backdrop { opacity: 1; }
+
+.menu-panel {
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: min(400px, 90vw);
+  background: var(--paper-2);
+  border-left: 2px solid var(--ink);
+  padding: 1.75rem 2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.4, 1);
+  overflow-y: auto;
+}
+.menu-overlay.open .menu-panel { transform: translateX(0); }
+
+.menu-close {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-sm);
+  box-shadow: var(--raise);
+  color: var(--ink);
+  width: 36px; height: 36px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  line-height: 1;
+  margin-left: auto;
+  margin-bottom: 2.25rem;
+  transition: transform var(--t), box-shadow var(--t), background var(--t), color var(--t);
+  flex-shrink: 0;
+}
+.menu-close:hover {
+  color: var(--paper-2);
+  background: var(--red);
+  transform: translateY(2px);
+  box-shadow: var(--press);
+}
+
+.menu-logo {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+.menu-logo span { color: var(--blue); }
+
+.menu-tagline {
+  font-family: var(--pixel);
+  font-size: 0.66rem;
+  line-height: 1.9;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 2.5rem;
+}
+
+.menu-nav {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.menu-nav a {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  position: relative;
+  transition: color var(--t), padding-left var(--t);
+}
+.menu-nav a:hover { color: var(--blue); padding-left: 0.5rem; }
+
+.menu-nav a.is-current,
+.menu-nav a[aria-current='page'] {
+  padding-left: 0.9rem;
+  border-bottom-color: var(--red);
+}
+.menu-nav a.is-current .menu-num,
+.menu-nav a[aria-current='page'] .menu-num { color: var(--red); }
+
+/* Current page gets a red block marker. */
+.menu-nav a.is-current::before,
+.menu-nav a[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 1em;
+  background: var(--red);
+}
+
+.menu-nav a.is-current:not([aria-disabled='true']):hover,
+.menu-nav a[aria-current='page']:not([aria-disabled='true']):hover {
+  padding-left: 1.25rem;
+}
+.menu-nav a[aria-disabled='true'] {
+  pointer-events: none;
+  cursor: default;
+}
+
+.menu-num {
+  font-family: var(--pixel);
+  font-size: 0.64rem;
+  color: var(--red);
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+  transition: color var(--t);
+}
+
+.menu-bottom {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--ink);
+}
+.menu-bottom-label {
+  font-family: var(--pixel);
+  font-size: 0.64rem;
+  line-height: 1.9;
+  letter-spacing: 0.12em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+.menu-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.menu-contacts a {
+  font-size: 0.86rem;
+  color: var(--ink-2);
+  transition: color var(--t);
+  word-break: break-all;
+}
+.menu-contacts a:hover { color: var(--blue); }
+
+/* ===========================
+   Page hero (sub-pages)
+   =========================== */
+.page-hero {
+  padding: calc(var(--nav-h) + 4.5rem) 0 3.5rem;
+  background: var(--paper-alt);
+  border-bottom: 2px solid var(--ink);
+}
+
+.page-eyebrow {
+  font-family: var(--pixel);
+  font-size: 0.7rem;
+  color: var(--red);
+  letter-spacing: 0.14em;
+  line-height: 1.8;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.page-title {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+/* An entry's date, under its title. */
+.page-date {
+  display: block;
+  margin-top: 1.25rem;
+  font-family: var(--pixel);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--grey);
+}
+
+/* ===========================
+   Footer
+   =========================== */
+.footer {
+  position: relative;
+  z-index: 1;
+  border-top: 2px solid var(--ink);
+  background: var(--paper-alt);
+  padding: 3.5rem 1.75rem 2.75rem;
+  text-align: center;
+}
+.footer-inner { max-width: var(--max-w); margin: 0 auto; }
+.footer-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  color: var(--blue);
+  margin-bottom: 1.5rem;
+}
+.footer-contacts {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 2rem;
+}
+.footer-contacts a {
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: var(--paper-2);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-sm);
+  box-shadow: var(--raise);
+  padding: 0.42rem 1rem;
+  transition: transform var(--t), box-shadow var(--t), background var(--t), color var(--t);
+}
+.footer-contacts a:hover {
+  color: var(--paper-2);
+  background: var(--blue);
+  transform: translateY(2px);
+  box-shadow: var(--press);
+}
+.footer-copy {
+  font-family: var(--mono-font);
+  font-size: 0.75rem;
+  color: var(--grey);
+  letter-spacing: 0.04em;
+}
+
+/* Leading "back" row on a standalone page. It clears the floating navbar
+   itself, and the hero that follows drops the nav offset it would otherwise
+   carry as the first element on the page. */
+.section-back {
+  padding: calc(var(--nav-h) + 2rem) 0 0;
+}
+.section-back .back-link { margin-bottom: 0; }
+.section-back + .page-hero { padding-top: 2.25rem; }
+
+/* The back button itself (backBar in build/templates/layout.js). */
+.back-link { margin-bottom: 2.5rem; }
+.back-link a {
+  font-size: 0.85rem;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--paper-2);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-sm);
+  box-shadow: var(--raise);
+  padding: 0.42rem 1rem;
+  transition: transform var(--t), box-shadow var(--t), background var(--t), color var(--t);
+}
+.back-link a:hover {
+  color: var(--paper-2);
+  background: var(--blue);
+  transform: translateY(2px);
+  box-shadow: var(--press);
+}
+
+/* ===========================
+   Responsive
+   =========================== */
+@media (max-width: 640px) {
+  .navbar { width: calc(100% - 1.5rem); top: 10px; }
+  .nav-inner { padding: 0 0.5rem 0 1.1rem; }
+  .menu-panel { padding: 1.5rem 1.5rem 2rem; }
+  .menu-nav a { font-size: 1.35rem; }
+}

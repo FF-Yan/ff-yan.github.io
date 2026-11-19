@@ -1,9 +1,9 @@
 <!-- title: Test Page
-     summary: A Markdown test page in content/individual/.
+     summary: A Markdown test page straight in content/.
      toc: Contents -->
 
 This is a single page written in **Markdown**. It lives at
-`content/individual/test-page.md` and is published at `/test-page/`, hidden
+`content/test-page.md` and is published at `/test-page/`, hidden
 from the menu, the homepage and search engines. `toc: Contents` in the header
 adds the numbered list of sections below.
 

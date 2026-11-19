@@ -35,12 +35,9 @@ syncYear();
 // ===========================
 // Page Transition Overlay
 // ===========================
-let transitionOverlay = document.querySelector('.page-transition');
-if (!transitionOverlay) {
-  transitionOverlay = document.createElement('div');
-  transitionOverlay.className = 'page-transition';
-  document.body.appendChild(transitionOverlay);
-}
+const transitionOverlay = document.createElement('div');
+transitionOverlay.className = 'page-transition';
+document.body.appendChild(transitionOverlay);
 
 // Fade in on page load
 transitionOverlay.classList.add('fade-active');
@@ -446,17 +443,21 @@ revealEls.forEach(el => revealObserver.observe(el));
 // Pointer-reactive paper
 // ===========================
 // Three effects share one rAF loop: a soft dent that follows the cursor
-// across the stock, hero layers that drift against it, and the 404 cat's
-// pupils. Skipped entirely for touch input and reduced-motion users.
+// across the stock (only on pages whose <body> has data-dent: home, About,
+// Projects), hero layers that drift against it, and the 404 cat's pupils.
+// Skipped entirely for touch input and reduced-motion users.
 (function initPointerEffects() {
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   if (!finePointer.matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  const dent = document.createElement('div');
-  dent.className = 'paper-dent';
-  dent.setAttribute('aria-hidden', 'true');
-  document.body.insertBefore(dent, document.body.firstChild);
+  let dent = null;
+  if (document.body.hasAttribute('data-dent')) {
+    dent = document.createElement('div');
+    dent.className = 'paper-dent';
+    dent.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(dent, document.body.firstChild);
+  }
 
   // Each hero layer drifts by a different amount, which is what reads as depth.
   const LAYERS = [
@@ -495,7 +496,7 @@ revealEls.forEach(el => revealObserver.observe(el));
 
     x += (targetX - x) * 0.22;
     y += (targetY - y) * 0.22;
-    dent.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0)';
+    if (dent) dent.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + y.toFixed(1) + 'px, 0)';
 
     // -1..1 from the viewport centre drives the parallax
     const nx = (x / window.innerWidth) * 2 - 1;
@@ -540,7 +541,7 @@ revealEls.forEach(el => revealObserver.observe(el));
       }
       if (!visible) {
         visible = true;
-        dent.style.opacity = '1';
+        if (dent) dent.style.opacity = '1';
       }
       schedule();
     },
@@ -552,6 +553,6 @@ revealEls.forEach(el => revealObserver.observe(el));
   document.addEventListener('mouseleave', () => {
     visible = false;
     needsSnap = true;
-    dent.style.opacity = '0';
+    if (dent) dent.style.opacity = '0';
   });
 })();

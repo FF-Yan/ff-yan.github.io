@@ -1,8 +1,10 @@
 // ===========================
 // Copy for Claude (course pages)
 // ===========================
-// Loaded on every /courses/ practice page (build/templates.js), and nowhere
-// else. Above each folded answer it adds a "Your answer" box, and it adds
+// Lives with the courses, its only users so far, and is published with them
+// at /courses/course-copy.js. Loaded on every page of a `copy: true` section
+// (build/templates/sections.js), and nowhere else. Above each folded answer
+// it adds a "Your answer" box, and it adds
 // buttons that put the page's text on the clipboard as Markdown, ready to
 // paste into Claude:
 //   - "Copy page" above the article: the whole page, folded answers included.

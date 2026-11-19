@@ -35,8 +35,8 @@ const site = {
     ui: {
       details: 'Details →',
       backTo: '← Back to {name}',
-      collectionEmpty: 'Nothing here yet.',
-      allInCollection: 'All {collection} →',
+      sectionEmpty: 'Nothing here yet.',
+      allInSection: 'All {section} →',
       allProjects: '← All Projects',
       role: 'Role:',
       period: 'Period:',
@@ -214,8 +214,8 @@ const site = {
     ui: {
       details: '深入了解 →',
       backTo: '← 返回{name}',
-      collectionEmpty: '这里还没有内容。',
-      allInCollection: '全部{collection} →',
+      sectionEmpty: '这里还没有内容。',
+      allInSection: '全部{section} →',
       allProjects: '← 全部项目',
       role: '角色：',
       period: '周期：',

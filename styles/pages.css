@@ -1,0 +1,289 @@
+/* A project's detail page (overview, screenshot gallery, sections) and the
+   404 page. */
+
+/* ===========================
+   Project detail page
+   =========================== */
+.game-overview {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+  margin-bottom: 3.5rem;
+}
+
+.game-overview-thumb {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  box-shadow: var(--raise);
+}
+.game-overview-thumb .project-thumb-inner { gap: 1rem; }
+.game-overview-thumb .thumb-icon { font-size: 4.5rem; }
+
+.game-info h2 {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+.game-info p {
+  font-size: 0.96rem;
+  color: var(--ink-2);
+  line-height: 1.85;
+  margin-bottom: 1.1rem;
+}
+.game-info strong { color: var(--ink); font-weight: 600; }
+.game-info .project-tags { margin-bottom: 0.5rem; }
+.game-info .game-links {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+}
+
+.game-section {
+  position: relative;
+  z-index: 1;
+  background: var(--paper-2);
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  box-shadow: var(--raise);
+  padding: 2.25rem;
+  margin-bottom: 1.5rem;
+}
+.game-section h2 {
+  font-family: var(--pixel);
+  font-size: 0.7rem;
+  color: var(--red);
+  letter-spacing: 0.14em;
+  line-height: 1.8;
+  text-transform: uppercase;
+  margin-bottom: 1.4rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule-2);
+}
+.game-section ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.game-section ul li {
+  font-size: 0.94rem;
+  color: var(--ink-2);
+  line-height: 1.8;
+}
+
+/* ===========================
+   Screenshot gallery
+   =========================== */
+.screenshot-gallery {
+  position: relative;
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  background: var(--paper-2);
+  box-shadow: var(--raise);
+}
+
+.gallery-slides {
+  display: flex;
+  touch-action: pan-y; /* horizontal swipes go to the gallery, vertical ones still scroll */
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.gallery-slide {
+  min-width: 100%;
+  position: relative;
+  line-height: 0;
+}
+.gallery-slide img {
+  width: 100%;
+  height: 540px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 1rem;
+  pointer-events: none;
+}
+
+.gallery-btn {
+  font-family: var(--pixel);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  background: var(--paper-2);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-sm);
+  box-shadow: var(--raise);
+  color: var(--ink);
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+  pointer-events: all;
+  transition: transform var(--t), box-shadow var(--t), background var(--t), color var(--t);
+}
+.gallery-btn:hover {
+  background: var(--blue);
+  color: var(--paper-2);
+  transform: translateY(2px);
+  box-shadow: var(--press);
+}
+
+.gallery-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.2rem;
+  background: var(--paper-2);
+  border-top: 1px solid var(--ink);
+}
+
+.gallery-dots { display: flex; gap: 0.45rem; align-items: center; }
+.gallery-dot {
+  width: 10px; height: 10px;
+  padding: 0;
+  border-radius: 0;
+  background: var(--paper);
+  border: 1px solid var(--rule-2);
+  cursor: pointer;
+  transition: background var(--t), border-color var(--t);
+}
+.gallery-dot:hover { border-color: var(--ink); }
+.gallery-dot.active {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.gallery-caption {
+  font-family: var(--pixel);
+  font-size: 0.62rem;
+  color: var(--red);
+  letter-spacing: 0.12em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+/* ===========================
+   404
+   =========================== */
+.notfound-wrap {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--nav-h) + 3rem) 1.75rem 4rem;
+}
+.notfound-inner {
+  width: min(var(--max-w), 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 30rem) auto;
+  justify-content: center;
+  gap: clamp(3.5rem, 8vw, 7rem);
+  align-items: center;
+}
+
+.notfound-code {
+  font-family: var(--pixel);
+  font-size: clamp(3.2rem, 9vw, 6rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--red);
+  margin-bottom: 1.6rem;
+}
+.notfound-title {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 0.9rem;
+}
+.notfound-sub {
+  font-family: var(--mono-font);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+  max-width: 28rem;
+  margin-bottom: 2.1rem;
+}
+.notfound-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.notfound-actions .btn-outline { color: var(--blue); }
+
+.notfound-art {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+/* Drawn on a 38x27 pixel grid — crispEdges keeps the cells square at any size. */
+.pixel-cat {
+  width: clamp(190px, 21vw, 250px);
+  height: auto;
+  display: block;
+  flex-shrink: 0;
+  shape-rendering: crispEdges;
+}
+.cat-ink  { fill: var(--ink); }
+/* Pupils shift in whole grid cells (moved by script.js) so they stay crisp. */
+.cat-eyes { fill: var(--ink); }
+.cat-fill { fill: var(--paper-2); }
+
+.notfound-caption {
+  font-family: var(--pixel);
+  font-size: 0.66rem;
+  line-height: 2.1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey);
+  width: 10rem;
+  padding-top: 2.25rem;
+}
+.notfound-caption::after {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  background: var(--red);
+  margin-top: 1rem;
+}
+
+@media (max-width: 880px) {
+  .notfound-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    justify-items: start;
+  }
+  .notfound-art { align-items: center; }
+}
+
+/* ===========================
+   Responsive
+   =========================== */
+@media (max-width: 900px) {
+  .game-overview { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@media (max-width: 640px) {
+  .game-section { padding: 1.6rem 1.6rem 1.6rem 1.85rem; }
+  .gallery-slide img { height: 300px; }
+  .gallery-btn { font-size: 0.56rem; padding: 0.5rem 0.7rem; }
+  .gallery-nav { padding: 0 0.6rem; }
+}

@@ -1,0 +1,34 @@
+/* Course pages: course-copy.js's answer boxes and copy buttons. */
+
+/* Course practice pages (course-copy.js): "Copy page" above the article, and
+   above each folded answer a "Your answer" box with its "Copy question" link.
+   Both copy the page's text, answers included, for pasting into Claude. */
+.copy-bar-page { margin-bottom: 1.5rem; }
+.answer-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.answer-box-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.answer-input {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.7;
+}
+.entry-body > .answer-box + details { margin-top: 0.6rem; }
+.copy-link {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--blue);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.copy-link:hover { color: var(--ink); }
